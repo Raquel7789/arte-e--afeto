@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -90,7 +89,7 @@
 
             <!-- Ações do Topo -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="openAdminModal()" class="px-3 py-2.5 sm:px-4 sm:py-2.5 rounded-xl border border-cream-200 bg-white hover:bg-cream-100 text-espresso-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition active:scale-95" title="Gerenciar Catálogo e Preços">
+                <button id="admin-header-btn" onclick="openAdminModal()" class="hidden px-3 py-2.5 sm:px-4 sm:py-2.5 rounded-xl border border-cream-200 bg-white hover:bg-cream-100 text-espresso-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition active:scale-95" title="Gerenciar Catálogo e Preços">
                     <i class="ph-duotone ph-storefront text-base sm:text-lg text-terracotta-600"></i>
                     <span>Modo Lojista</span>
                 </button>
@@ -242,7 +241,7 @@
                 <p class="font-serif font-bold text-espresso-900" id="footer-store-name">Arte e Afeto</p>
                 <p class="text-xs text-espresso-700 mt-0.5">Personalização de Bíblias • Chaveiros • Lousa Mágica • Raquetes • Revelação de Fotos & 3×4</p>
             </div>
-            <button onclick="openAdminModal()" class="text-xs text-espresso-700 hover:text-terracotta-600 underline flex items-center gap-1.5 font-medium">
+            <button id="admin-footer-btn" onclick="openAdminModal()" class="hidden text-xs text-espresso-700 hover:text-terracotta-600 underline flex items-center gap-1.5 font-medium">
                 <i class="ph-bold ph-gear"></i> Painel Administrativo (Modo Lojista)
             </button>
         </div>
@@ -1114,6 +1113,36 @@
 
         let tempAdminArtImg = "";
 
+        // Controle de acesso ao Modo Lojista (visível apenas no link especial da lojista)
+        function isAdminAccessAllowed() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const hash = window.location.hash.toLowerCase();
+                const unlockedByUrl = params.get('lojista') === 'arte2026' || hash === '#lojista';
+                if (unlockedByUrl) {
+                    sessionStorage.setItem('arte_afeto_admin_unlocked', '1');
+                }
+                return unlockedByUrl || sessionStorage.getItem('arte_afeto_admin_unlocked') === '1';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function applyAdminVisibility() {
+            const allowed = isAdminAccessAllowed();
+            const headerBtn = document.getElementById('admin-header-btn');
+            const footerBtn = document.getElementById('admin-footer-btn');
+            if (headerBtn) {
+                headerBtn.classList.toggle('hidden', !allowed);
+            }
+            if (footerBtn) {
+                footerBtn.classList.toggle('hidden', !allowed);
+            }
+            if (!allowed) {
+                closeAdminModal();
+            }
+        }
+
         // =====================================================================
         // 2. UTILITÁRIOS
         // =====================================================================
@@ -1289,7 +1318,7 @@
             document.getElementById('cat-models-count').textContent = `${catProducts.length} opção(ões)`;
             const prodGrid = document.getElementById('cat-products-grid');
             if (catProducts.length === 0) {
-                prodGrid.innerHTML = `<div class="col-span-full bg-white p-6 rounded-3xl border border-cream-200 text-center text-sm text-espresso-700">Nenhuma opção cadastrada nesta categoria ainda. Cadastre pelo <strong>Modo Lojista</strong>.</div>`;
+                prodGrid.innerHTML = `<div class="col-span-full bg-white p-6 rounded-3xl border border-cream-200 text-center text-sm text-espresso-700">Nenhuma opção cadastrada nesta categoria ainda.</div>`;
             } else {
                 prodGrid.innerHTML = catProducts.map(prod => {
                     const cardIcon = prod.photoMode === '3x4' ? 'ph-identification-card' : meta.icon;
@@ -2212,6 +2241,9 @@
         // 6. MODO LOJISTA 100% EDITÁVEL
         // =====================================================================
         function openAdminModal() {
+            if (!isAdminAccessAllowed()) {
+                return;
+            }
             populateCategorySelects();
             renderAdminLists();
 
@@ -2649,12 +2681,6 @@
             showToast("Forma de entrega removida.");
         }
 
-        function adminUpdateDeliveryField(idx, field, val) {
-            storeData.deliveryMethods[idx][field] = val.trim();
-            saveStoreData();
-            showToast("Entrega atualizada!");
-        }
-
         function saveStoreSettings() {
             const storeName = document.getElementById('setting-store-name').value.trim();
             const whatsapp = document.getElementById('setting-whatsapp').value.trim();
@@ -2712,10 +2738,11 @@
 
         // Inicializar
         window.addEventListener('DOMContentLoaded', () => {
+            applyAdminVisibility();
             renderHeaderAndHome();
             renderDeliveryDropdown();
         });
+        window.addEventListener('hashchange', applyAdminVisibility);
     </script>
 </body>
-</html>
-```
+    </html>
