@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arte e Afeto | Ateliê de Personalizados & Recordações</title>
+<style>
+:root {
+--bg: #faf5ef;
+--surface: #fffdf9;
+--surface-2: #f4ebe0;
+--ink: #2c1e16;
+--muted: #6f5849;
+--brand: #9a5330;
+--brand-dark: #753b1f;
+--brand-soft: #f6e7dc;
+--accent: #c89d66;
+--ok: #256d45;
+--ok-soft: #e6f4ec;
+--warn: #8c5308;
+--warn-soft: #fff3db;
+--danger: #a62b2b;
+--danger-soft: #fdeaea;
+--border: #e6d7c6;
+--shadow: 0 8px 24px rgba(44, 30, 22, 0.06);
+--radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+margin: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+background: var(--bg);
+color: var(--ink);
+line-height: 1.45;
+}
+
+button, input, select, textarea {
+font: inherit;
+color: inherit;
+}
+
+button { cursor: pointer; }
+
+.container {
+max-width: 1140px;
+margin: 0 auto;
+padding: 0 16px 64px;
+}
+
+header {
+position: sticky;
+top: 0;
+z-index: 30;
+background: rgba(255, 253, 249, 0.95);
+backdrop-filter: blur(8px);
+border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+max-width: 1140px;
+margin: 0 auto;
+padding: 12px 16px;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.brand-box {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.brand-badge {
+width: 44px;
+height: 44px;
+border-radius: 14px;
+background: linear-gradient(135deg, var(--brand), var(--accent));
+color: #fff;
+display: grid;
+place-items: center;
+font-weight: 700;
+font-size: 1.15rem;
+box-shadow: var(--shadow);
+}
+
+.brand-title {
+margin: 0;
+font-size: 1.2rem;
+font-weight: 800;
+letter-spacing: -0.02em;
+}
+
+.brand-sub {
+margin: 0;
+font-size: 0.82rem;
+color: var(--muted);
+}
+
+.header-actions {
+display: flex;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.btn {
+border: 1px solid var(--border);
+background: var(--surface);
+padding: 9px 14px;
+border-radius: 12px;
+font-weight: 600;
+font-size: 0.9rem;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+transition: 0.15s ease;
+}
+
+.btn:hover { background: var(--surface-2); }
+
+.btn-primary {
+background: var(--brand);
+border-color: var(--brand);
+color: #fff;
+}
+
+.btn-primary:hover { background: var(--brand-dark); }
+
+.btn-soft {
+background: var(--brand-soft);
+border-color: #e9cbb5;
+color: var(--brand-dark);
+}
+
+.btn-danger {
+background: var(--danger-soft);
+border-color: #f4c7c7;
+color: var(--danger);
+}
+
+.btn-sm {
+padding: 6px 10px;
+font-size: 0.8rem;
+border-radius: 10px;
+}
+
+.pill-count {
+background: var(--brand);
+color: #fff;
+border-radius: 999px;
+padding: 1px 7px;
+font-size: 0.78rem;
+font-weight: 700;
+}
+
+.hero {
+margin-top: 18px;
+background: linear-gradient(135deg, #fffdf9 0%, #f5e9db 100%);
+border: 1px solid var(--border);
+border-radius: 20px;
+padding: 20px;
+box-shadow: var(--shadow);
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+}
+
+.hero h2 {
+margin: 0 0 6px;
+font-size: 1.35rem;
+}
+
+.hero p {
+margin: 0;
+color: var(--muted);
+max-width: 680px;
+font-size: 0.94rem;
+}
+
+.cat-tabs {
+display: flex;
+gap: 8px;
+overflow-x: auto;
+padding: 16px 0 6px;
+scrollbar-width: thin;
+}
+
+.cat-tab {
+border: 1px solid var(--border);
+background: var(--surface);
+padding: 9px 15px;
+border-radius: 999px;
+white-space: nowrap;
+font-weight: 600;
+font-size: 0.88rem;
+color: var(--muted);
+}
+
+.cat-tab.active {
+background: var(--brand);
+border-color: var(--brand);
+color: #fff;
+}
+
+.section-head {
+margin-top: 22px;
+margin-bottom: 12px;
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.section-head h3 {
+margin: 0;
+font-size: 1.15rem;
+}
+
+.section-head span {
+font-size: 0.84rem;
+color: var(--muted);
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+gap: 16px;
+}
+
+.card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 16px;
+box-shadow: var(--shadow);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 12px;
+}
+
+.card-tag {
+display: inline-block;
+font-size: 0.74rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+background: var(--brand-soft);
+color: var(--brand-dark);
+padding: 4px 9px;
+border-radius: 999px;
+margin-bottom: 8px;
+}
+
+.card-title {
+margin: 0 0 6px;
+font-size: 1.05rem;
+font-weight: 700;
+}
+
+.card-desc {
+margin: 0;
+font-size: 0.88rem;
+color: var(--muted);
+}
+
+.card-price {
+font-size: 1.05rem;
+font-weight: 800;
+color: var(--brand-dark);
+}
+
+.card-footer {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+padding-top: 10px;
+border-top: 1px solid var(--surface-2);
+}
+
+.arts-strip {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+gap: 12px;
+margin-top: 10px;
+}
+
+.art-card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 14px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+}
+
+.art-thumb {
+width: 100%;
+height: 118px;
+background: var(--surface-2);
+display: grid;
+place-items: center;
+color: var(--muted);
+font-size: 0.8rem;
+text-align: center;
+padding: 8px;
+overflow: hidden;
+}
+
+.art-thumb img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.art-body {
+padding: 10px;
+display: flex;
+flex-direction: column;
+gap: 6px;
+flex: 1;
+justify-content: space-between;
+}
+
+.art-name {
+font-weight: 700;
+font-size: 0.88rem;
+margin: 0;
+}
+
+.art-meta {
+font-size: 0.76rem;
+color: var(--muted);
+}
+
+/* Drawer / Modal */
+.overlay {
+position: fixed;
+inset: 0;
+background: rgba(28, 18, 12, 0.55);
+z-index: 60;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 14px;
+}
+
+.overlay.open { display: flex; }
+
+.modal {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 20px;
+width: 100%;
+max-width: 680px;
+max-height: 90vh;
+overflow-y: auto;
+padding: 20px;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.modal-lg { max-width: 920px; }
+
+.modal-head {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+padding-bottom: 12px;
+border-bottom: 1px solid var(--border);
+margin-bottom: 14px;
+}
+
+.modal-head h3 { margin: 0; font-size: 1.15rem; }
+
+.close-btn {
+width: 34px;
+height: 34px;
+border-radius: 10px;
+border: 1px solid var(--border);
+background: var(--surface-2);
+font-weight: 700;
+}
+
+.field {
+margin-bottom: 14px;
+}
+
+.field label {
+display: block;
+font-weight: 700;
+font-size: 0.86rem;
+margin-bottom: 6px;
+}
+
+.field .hint {
+font-size: 0.78rem;
+color: var(--muted);
+margin-top: 4px;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+width: 100%;
+padding: 10px 12px;
+border-radius: 12px;
+border: 1px solid var(--border);
+background: #fff;
+}
+
+textarea { min-height: 78px; resize: vertical; }
+
+.option-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+gap: 10px;
+}
+
+.choice-card {
+border: 1.5px solid var(--border);
+border-radius: 12px;
+padding: 10px;
+background: var(--surface);
+text-align: left;
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.choice-card.selected {
+border-color: var(--brand);
+background: var(--brand-soft);
+}
+
+.choice-title { font-weight: 700; font-size: 0.88rem; }
+.choice-sub { font-size: 0.78rem; color: var(--muted); }
+
+.preview-thumbs {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-top: 8px;
+}
+
+.preview-thumbs img {
+width: 66px;
+height: 66px;
+object-fit: cover;
+border-radius: 10px;
+border: 1px solid var(--border);
+}
+
+.total-bar {
+background: var(--surface-2);
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 12px 14px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin: 14px 0;
+}
+
+.total-bar strong { font-size: 1.15rem; color: var(--brand-dark); }
+
+.cart-item {
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 12px;
+margin-bottom: 10px;
+background: #fff;
+}
+
+.cart-item-top {
+display: flex;
+justify-content: space-between;
+gap: 10px;
+align-items: flex-start;
+}
+
+.cart-item-details {
+font-size: 0.82rem;
+color: var(--muted);
+margin-top: 6px;
+white-space: pre-line;
+}
+
+.admin-tabs {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+margin-bottom: 14px;
+}
+
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+
+.admin-box {
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 14px;
+margin-bottom: 14px;
+background: #fff;
+}
+
+.row-2 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+gap: 10px;
+}
+
+.inline-check {
+display: flex;
+align-items: center;
+gap: 8px;
+font-weight: 600;
+font-size: 0.88rem;
+}
+
+.toast {
+position: fixed;
+bottom: 20px;
+right: 20px;
+background: var(--ink);
+color: #fff;
+padding: 11px 16px;
+border-radius: 12px;
+font-size: 0.88rem;
+font-weight: 600;
+z-index: 90;
+box-shadow: var(--shadow);
+opacity: 0;
+transform: translateY(10px);
+transition: 0.2s ease;
+pointer-events: none;
+}
+
+.toast.show {
+opacity: 1;
+transform: translateY(0);
+}
+
+.empty-note {
+background: var(--surface-2);
+border: 1px dashed var(--border);
+border-radius: 14px;
+padding: 14px;
+font-size: 0.86rem;
+color: var(--muted);
+}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<div class="brand-box">
+<div class="brand-badge">A&A</div>
+<div>
+<h1 class="brand-title" id="storeTitleDisplay">Arte e Afeto</h1>
+<p class="brand-sub" id="storeSubDisplay">Ateliê de Personalizados & Recordações</p>
+</div>
+</div>
+<div class="header-actions">
+<button class="btn btn-soft" type="button" onclick="openAdmin()">Modo Lojista</button>
+<button class="btn btn-primary" type="button" onclick="openCart()">
+Minha Sacola <span class="pill-count" id="cartCountBadge">0</span>
+</button>
+</div>
+</div>
+</header>
+
+<main class="container">
+<section class="hero">
+<div>
+<h2>Feito à mão com cuidado, afeto e identidade</h2>
+<p>
+Escolha uma arte pronta do nosso catálogo ou monte sua encomenda do seu jeito.
+Tudo vai organizado para o WhatsApp do ateliê e você pode ajustar preços, artes, adicionais e entregas a qualquer hora no Modo Lojista.
+</p>
+</div>
+<div>
+<button class="btn" type="button" onclick="openCart()">Ver Sacola & Finalizar</button>
+</div>
+</section>
+
+<div class="cat-tabs" id="categoryTabs"></div>
+
+<div id="catalogContainer"></div>
+</main>
+
+<!-- Modal de Personalização -->
+<div class="overlay" id="productOverlay">
+<div class="modal" id="productModal">
+<div class="modal-head">
+<h3 id="pmTitle">Personalizar Item</h3>
+<button class="close-btn" type="button" onclick="closeProductModal()">✕</button>
+</div>
+<div id="pmBody"></div>
+</div>
+</div>
+
+<!-- Modal da Sacola -->
+<div class="overlay" id="cartOverlay">
+<div class="modal" id="cartModal">
+<div class="modal-head">
+<h3>Minha Sacola</h3>
+<button class="close-btn" type="button" onclick="closeCartModal()">✕</button>
+</div>
+<div id="cartBody"></div>
+</div>
+</div>
+
+<!-- Modal Modo Lojista -->
+<div class="overlay" id="adminOverlay">
+<div class="modal modal-lg" id="adminModal">
+<div class="modal-head">
+<h3>Modo Lojista — Gerenciamento Completo</h3>
+<button class="close-btn" type="button" onclick="closeAdminModal()">✕</button>
+</div>
+
+<div class="admin-tabs">
+<button class="btn btn-sm btn-primary" id="tabBtnProducts" type="button" onclick="switchAdminTab('products')">Produtos & Preços</button>
+<button class="btn btn-sm" id="tabBtnArts" type="button" onclick="switchAdminTab('arts')">Artes Prontas</button>
+<button class="btn btn-sm" id="tabBtnAddons" type="button" onclick="switchAdminTab('addons')">Adicionais</button>
+<button class="btn btn-sm" id="tabBtnCategories" type="button" onclick="switchAdminTab('categories')">Categorias</button>
+<button class="btn btn-sm" id="tabBtnLogistics" type="button" onclick="switchAdminTab('logistics')">WhatsApp, Entrega & Backup</button>
+</div>
+
+<div class="admin-panel active" id="panelProducts"></div>
+<div class="admin-panel" id="panelArts"></div>
+<div class="admin-panel" id="panelAddons"></div>
+<div class="admin-panel" id="panelCategories"></div>
+<div class="admin-panel" id="panelLogistics"></div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "arte_e_afeto_store_v2";
+
+const DEFAULT_STATE = {
+storeName: "Arte e Afeto",
+storeSubtitle: "Ateliê de Personalizados & Recordações",
+whatsappNumber: "5511999999999",
+activeCategory: "all",
+categories: [
+{
+id: "biblia",
+name: "Personalização de Bíblias (Reforma / Capa)",
+description: "Serviço exclusivo de reforma e personalização da própria Bíblia do cliente (não vendemos Bíblias novas)."
+},
+{
+id: "chaveiros",
+name: "Chaveiros Personalizados",
+description: "Categoria exclusiva de chaveiros personalizados, com artes prontas ou criação sob medida."
+},
+{
+id: "lousa",
+name: "Lousa Mágica Plastificada",
+description: "Tamanho 21 × 14,85 cm, frente e verso. Escolha entre só a lousa plastificada ou kit com caneta com apagador."
+},
+{
+id: "raquete",
+name: "Raquete Infantil Personalizada",
+description: "Medida 21,5 × 12 cm em MDF 3 mm. Acompanha bolinha de plástico (pingue-pongue). Escolha livre de quantidade."
+},
+{
+id: "fotos",
+name: "Revelação de Fotos, 3×4 & Álbuns",
+description: "Revelação de fotos, fotos 3×4 (tamanho documento) e álbuns com quantidade por pacote ou personalizada."
+}
+ ],
+products: [
+{
+id: "biblia_reforma",
+categoryId: "biblia",
+type: "bible_custom",
+tag: "Reforma da Sua Bíblia",
+name: "Personalização & Reforma de Bíblia",
+description: "Personalizamos ou reformamos a Bíblia que você já possui. Escolha uma arte pronta ou envie foto de referência + foto da sua Bíblia atual.",
+basePrice: 65.00,
+allowCustomArt: true,
+allowReadyArt: true
+},
+{
+id: "chaveiro_item",
+categoryId: "chaveiros",
+type: "standard",
+tag: "Chaveiros",
+name: "Chaveiro Personalizado",
+description: "Chaveiro feito sob encomenda com arte pronta do catálogo ou tema personalizado do seu jeito.",
+basePrice: 12.00,
+allowCustomArt: true,
+allowReadyArt: true,
+allowQuantity: true
+},
+{
+id: "lousa_item",
+categoryId: "lousa",
+type: "lousa",
+tag: "21 × 14,85 cm • Frente e Verso",
+name: "Lousa Mágica Plastificada",
+description: "Medida 21 × 14,85 cm, dupla face. Escolha se deseja apenas a lousa plastificada ou o kit com caneta com apagador.",
+soloPrice: 18.00,
+kitPenPrice: 24.00,
+allowCustomArt: true,
+allowReadyArt: true,
+allowQuantity: true
+},
+{
+id: "raquete_item",
+categoryId: "raquete",
+type: "raquete",
+tag: "21,5 × 12 cm • MDF 3 mm + Bolinha",
+name: "Raquete Infantil Personalizada",
+description: "Raquete em MDF de 3 mm (21,5 × 12 cm). Acompanha bolinha de plástico (pingue-pongue). Ideal para aniversário, lembrancinha ou temas variados.",
+unitPrice: 15.00,
+customExtraPerUnit: 3.00,
+allowCustomArt: true,
+allowReadyArt: true,
+allowQuantity: true
+},
+{
+id: "fotos_padrao",
+categoryId: "fotos",
+type: "photos",
+tag: "Revelação & Quantidade Livre",
+name: "Revelação de Fotos",
+description: "Escolha um pacote pronto ou digite a quantidade exata de fotos que você quer revelar.",
+unitPrice: 1.50,
+presets: [
+{ qty: 10, price: 15.00 },
+{ qty: 20, price: 28.00 },
+{ qty: 30, price: 40.00 }
+ ],
+allowCustomQty: true,
+requiresPhotoUpload: true
+},
+{
+id: "fotos_3x4",
+categoryId: "fotos",
+type: "photos",
+tag: "Documento • Escolha a Quantidade",
+name: "Fotos 3×4 (Tamanho Documento)",
+description: "Fotos no tamanho 3×4 para documentos. Escolha uma quantidade pronta ou digite exatamente quantas fotos 3×4 você precisa.",
+unitPrice: 2.00,
+presets: [
+{ qty: 4, price: 8.00 },
+{ qty: 8, price: 15.00 },
+{ qty: 12, price: 21.00 },
+{ qty: 16, price: 27.00 }
+ ],
+allowCustomQty: true,
+requiresPhotoUpload: true
+},
+{
+id: "fotos_album",
+categoryId: "fotos",
+type: "photos",
+tag: "Álbum + Fotos",
+name: "Álbum de Recordações com Fotos",
+description: "Álbum personalizado com revelação de fotos inclusa. Escolha o pacote ou informe a quantidade desejada.",
+unitPrice: 2.50,
+presets: [
+{ qty: 20, price: 65.00 },
+{ qty: 40, price: 105.00 }
+ ],
+allowCustomQty: true,
+requiresPhotoUpload: true
+}
+],
+arts: [
+{
+id: "art_b1",
+categoryId: "biblia",
+name: "Floral Delicado & Versículo",
+price: 65.00,
+imageData: ""
+},
+{
+id: "art_b2",
+categoryId: "biblia",
+name: "Couro Caramelo Clássico",
+price: 70.00,
+imageData: ""
+},
+{
+id: "art_c1",
+categoryId: "chaveiros",
+name: "Coração Afeto com Nome",
+price: 12.00,
+imageData: ""
+},
+{
+id: "art_l1",
+categoryId: "lousa",
+name: "Alfabeto & Jogos (Frente/Verso)",
+price: 18.00,
+imageData: ""
+},
+{
+id: "art_r1",
+categoryId: "raquete",
+name: "Aniversário & Lembrancinha",
+price: 15.00,
+imageData: ""
+},
+{
+id: "art_r2",
+categoryId: "raquete",
+name: "Aventura & Diversão",
+price: 15.00,
+imageData: ""
+}
+ ],
+// Vazio por padrão conforme solicitado; lojista pode adicionar/remover quando quiser
+addons: [],
+deliveryMethods: [
+{
+id: "retirada",
+label: "Retirada no Ateliê",
+fee: 0,
+note: "Combinar horário pelo WhatsApp.",
+active: true
+},
+{
+id: "uber_entrega",
+label: "Uber Entrega",
+fee: 0,
+note: "Valor da corrida/entrega combinado conforme endereço no WhatsApp.",
+active: true
+},
+{
+id: "correios",
+label: "Envio pelos Correios",
+fee: 0,
+note: "Frete calculado por CEP/peso.",
+active: false
+}
+ ],
+cart: []
+};
+
+let state = loadState();
+let currentModalProduct = null;
+let currentSelectedArtId = null;
+
+function loadState() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (!raw) return structuredClone(DEFAULT_STATE);
+const parsed = JSON.parse(raw);
+return {
+...structuredClone(DEFAULT_STATE),
+...parsed,
+categories: Array.isArray(parsed.categories) ? parsed.categories : structuredClone(DEFAULT_STATE.categories),
+products: Array.isArray(parsed.products) ? parsed.products : structuredClone(DEFAULT_STATE.products),
+arts: Array.isArray(parsed.arts) ? parsed.arts : structuredClone(DEFAULT_STATE.arts),
+addons: Array.isArray(parsed.addons) ? parsed.addons : [],
+deliveryMethods: Array.isArray(parsed.deliveryMethods) ? parsed.deliveryMethods : structuredClone(DEFAULT_STATE.deliveryMethods),
+cart: Array.isArray(parsed.cart) ? parsed.cart : []
+};
+} catch (e) {
+return structuredClone(DEFAULT_STATE);
+}
+}
+
+function saveState() {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+updateCartBadge();
+}
+
+function formatBRL(val) {
+const n = Number(val) || 0;
+return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function showToast(msg) {
+const el = document.getElementById("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(showToast._t);
+showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function updateCartBadge() {
+const count = state.cart.reduce((sum, item) => sum + (Number(item.cartQty) || 1), 0);
+document.getElementById("cartCountBadge").textContent = count;
+}
+
+function getProductStartingPrice(prod) {
+if (prod.type === "lousa") {
+return Math.min(Number(prod.soloPrice) || 0, Number(prod.kitPenPrice) || 0);
+}
+if (prod.type === "raquete") {
+return Number(prod.unitPrice) || 0;
+}
+if (prod.type === "photos" && Array.isArray(prod.presets) && prod.presets.length > 0) {
+return Math.min(...prod.presets.map(p => Number(p.price) || 0));
+}
+return Number(prod.basePrice) || 0;
+}
+
+function renderStore() {
+document.getElementById("storeTitleDisplay").textContent = state.storeName || "Arte e Afeto";
+document.getElementById("storeSubDisplay").textContent = state.storeSubtitle || "Ateliê de Personalizados & Recordações";
+updateCartBadge();
+
+const tabsEl = document.getElementById("categoryTabs");
+const allTab = <button class="cat-tab ${state.activeCategory === "all" ? "active" : ""}" type="button" onclick="selectCategory('all')">Todas as Categorias</button>; const catTabs = state.categories.map(c =&gt;<button class="cat-tab ${state.activeCategory === c.id ? "active" : ""}" type="button" onclick="selectCategory('${c.id}')">${escapeHtml(c.name)}&lt;/button>
+).join("");
+tabsEl.innerHTML = allTab + catTabs;
+
+const visibleCats = state.activeCategory === "all"
+? state.categories
+: state.categories.filter(c => c.id === state.activeCategory);
+
+const container = document.getElementById("catalogContainer");
+container.innerHTML = visibleCats.map(cat => {
+const prods = state.products.filter(p => p.categoryId === cat.id);
+const arts = state.arts.filter(a => a.categoryId === cat.id);
+
+const prodCards = prods.length
+? prods.map(p => &lt;article class="card"&gt; &lt;div&gt; &lt;span class="card-tag"&gt;${escapeHtml(p.tag || cat.name)}</span>
+<h4 class="card-title">${escapeHtml(p.name)}&lt;/h4&gt; &lt;p class="card-desc"&gt;${escapeHtml(p.description)}</p>
+</div>
+<div class="card-footer">
+<span class="card-price">A partir de ${formatBRL(getProductStartingPrice(p))}&lt;/span&gt; &lt;button class="btn btn-primary btn-sm" type="button" onclick="openProductModal('${p.id}')">Personalizar</button>
+</div>
+</article>
+).join("") :<div class="empty-note">Nenhum item cadastrado nesta categoria no momento.</div>`;
+
+const artsBlock = arts.length ? &lt;div class="section-head" style="margin-top:16px;margin-bottom:8px;"&gt; &lt;span style="font-weight:700;color:var(--ink);"&gt;Artes Prontas —${escapeHtml(cat.name)}</span>
+<span>Toque em "Usar esta Arte" para abrir já selecionada</span>
+</div>
+<div class="arts-strip">
+latex
+{arts.map(art =&gt; ` &lt;div class="art-card"&gt; &lt;div class="art-thumb"&gt; 
+
+{art.imageData
+? <img src="${art.imageData}" alt="${escapeHtml(art.name)}" />
+: <span&gt;Arte Pronta&lt;br&gt;&lt;strong&gt;${escapeHtml(art.name)}</strong></span>} &lt;/div&gt; &lt;div class="art-body"&gt; &lt;div&gt; &lt;p class="art-name"&gt;${escapeHtml(art.name)}</p>
+<div class="art-meta">{prods[0]
+? <button class="btn btn-soft btn-sm" type="button" onclick="openProductModal('${prods[0].id}', '${art.id}')"&gt;Usar esta Arte&lt;/button>
+: ""}
+</div>
+</div>
+).join("")} &lt;/div&gt; : "";
+
+return &lt;section&gt; &lt;div class="section-head"&gt; &lt;h3&gt;${escapeHtml(cat.name)}</h3>
+<span>${escapeHtml(cat.description || "")}&lt;/span&gt; &lt;/div&gt; &lt;div class="grid"&gt;${prodCards}</div>
+${artsBlock} &lt;/section&gt;;
+}).join("");
+}
+
+function selectCategory(catId) {
+state.activeCategory = catId;
+saveState();
+renderStore();
+}
+
+function openProductModal(productId, preselectedArtId = null) {
+const prod = state.products.find(p => p.id === productId);
+if (!prod) return;
+currentModalProduct = prod;
+currentSelectedArtId = preselectedArtId || null;
+
+document.getElementById("pmTitle").textContent = prod.name;
+const catArts = state.arts.filter(a => a.categoryId === prod.categoryId);
+const catAddons = state.addons.filter(ad => ad.categoryId === prod.categoryId && ad.active !== false);
+
+let html = <p class="card-desc" style="margin-bottom:14px;"&gt;${escapeHtml(prod.description)}</p>`;
+
+// Opção específica para Lousa: Só a lousa ou Kit com caneta
+if (prod.type === "lousa") {
+html += &lt;div class="field"&gt; &lt;label&gt;1. Escolha o formato da Lousa (21 × 14,85 cm, frente e verso)&lt;/label&gt; &lt;div class="option-grid"&gt; &lt;button type="button" class="choice-card selected" id="lousaOptSolo" onclick="selectLousaFormat('solo')"&gt; &lt;span class="choice-title"&gt;Só a Lousa Mágica Plastificada&lt;/span&gt; &lt;span class="choice-sub"&gt;Sem caneta •${formatBRL(prod.soloPrice)}</span>
+</button>
+<button type="button" class="choice-card" id="lousaOptKit" onclick="selectLousaFormat('kit')">
+<span class="choice-title">Kit Lousa + Caneta com Apagador</span>
+<span class="choice-sub">Acompanha caneta • ${formatBRL(prod.kitPenPrice)}&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;/div&gt;;
+}
+
+// Opções de Arte Pronta ou Personalizada
+if (prod.allowReadyArt || prod.allowCustomArt) {
+let artOptionsHtml = "";
+if (prod.allowReadyArt && catArts.length > 0) {
+artOptionsHtml += catArts.map(art => &lt;button type="button" class="choice-card${currentSelectedArtId === art.id ? "selected" : ""}" id="artChoice_{art.id}')">
+<span class="choice-title">Arte: {art.price ? formatBRL(art.price) : "Arte pronta"}</span>
+</button>
+).join(""); } if (prod.allowCustomArt) { const isCustomSelected = !currentSelectedArtId; artOptionsHtml +=
+<button type="button" class="choice-card latex
+{isCustomSelected ? "selected" : ""}" id="artChoice_custom" onclick="selectArtOption('custom')"&gt; &lt;span class="choice-title"&gt;Personalizar do Meu Jeito&lt;/span&gt; &lt;span class="choice-sub"&gt;Aniversário, tema, nome ou ideia própria&lt;/span&gt; &lt;/button&gt; `; } html += ` &lt;div class="field"&gt; &lt;label&gt;Escolha a Arte&lt;/label&gt; &lt;div class="option-grid"&gt;
+
+{artOptionsHtml}</div>
+</div>
+`;
+
+html += &lt;div class="field" id="customThemeBox"&gt; &lt;label&gt;Tema / Nome / Detalhes da Personalização&lt;/label&gt; &lt;input type="text" id="customThemeInput" placeholder="Ex: Aniversário tema safari, nome Davi, versículo favorito..." oninput="recalcModalTotal()" /&gt; &lt;/div&gt;;
+}
+
+// Uploads especiais para Bíblia (foto de referência + foto da Bíblia atual)
+if (prod.type === "bible_custom") {
+html += &lt;div class="field"&gt; &lt;label&gt;Foto de Referência da Arte Desejada (opcional)&lt;/label&gt; &lt;input type="file" id="bibleRefFile" accept="image/*" onchange="previewFiles('bibleRefFile', 'bibleRefPreview')" /&gt; &lt;div class="preview-thumbs" id="bibleRefPreview"&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class="field"&gt; &lt;label&gt;Foto da Sua Bíblia Atual (para conferir tamanho e estado da capa)&lt;/label&gt; &lt;input type="file" id="bibleCurrentFile" accept="image/*" onchange="previewFiles('bibleCurrentFile', 'bibleCurrentPreview')" /&gt; &lt;div class="preview-thumbs" id="bibleCurrentPreview"&gt;&lt;/div&gt; &lt;/div&gt;;
+}
+
+// Quantidade para Fotos / 3x4 / Álbuns
+if (prod.type === "photos") {
+const presets = Array.isArray(prod.presets) ? prod.presets : [];
+html += &lt;div class="field"&gt; &lt;label&gt;Escolha a Quantidade&lt;/label&gt; &lt;div class="option-grid" id="photoPresetGrid"&gt; ${presets.map((p, idx) => &lt;button type="button" class="choice-card${idx === 0 ? "selected" : ""}" data-qty="{p.price}" onclick="selectPhotoPreset(this)">
+<span class="choice-title">{formatBRL(p.price)}</span>
+</button>
+).join("")} ${prod.allowCustomQty !== false ? &lt;button type="button" class="choice-card" id="photoCustomBtn" onclick="selectPhotoCustom()"&gt; &lt;span class="choice-title"&gt;Outra Quantidade&lt;/span&gt; &lt;span class="choice-sub"&gt;Digite o número exato&lt;/span&gt; &lt;/button&gt; : ""}
+</div>
+<div id="photoCustomInputWrap" style="display:none;margin-top:10px;">
+<label>Quantidade exata desejada</label>
+<input type="number" id="photoCustomQty" min="1" value="6" oninput="recalcModalTotal()" />
+<div class="hint">Valor unitário configurado: ${formatBRL(prod.unitPrice || 2)} por unidade.&lt;/div&gt; &lt;/div&gt; &lt;/div&gt;;
+}
+
+// Quantidade para Raquete / Chaveiro / Lousa
+if (prod.type === "raquete" || prod.type === "lousa" || prod.type === "standard") {
+const defaultQty = prod.type === "raquete" ? 1 : 1;
+html += &lt;div class="field"&gt; &lt;label&gt;Quantidade&lt;/label&gt; &lt;input type="number" id="itemQtyInput" min="1" value="${defaultQty}" oninput="recalcModalTotal()" />
+${prod.type === "raquete" ?<div class="hint">Medida 21,5 × 12 cm • MDF 3 mm • Sempre acompanha bolinha de plástico (pingue-pongue).</div>: ""} &lt;/div&gt;;
+}
+
+// Upload de fotos do cliente
+if (prod.requiresPhotoUpload) {
+html += &lt;div class="field"&gt; &lt;label&gt;Selecione as Fotos para Impressão / Revelação&lt;/label&gt; &lt;input type="file" id="customerPhotosInput" accept="image/*" multiple onchange="previewFiles('customerPhotosInput', 'customerPhotosPreview')" /&gt; &lt;div class="preview-thumbs" id="customerPhotosPreview"&gt;&lt;/div&gt; &lt;div class="hint"&gt;As fotos escolhidas aparecem aqui para conferência; ao enviar no WhatsApp, anexe os arquivos originais na conversa.&lt;/div&gt; &lt;/div&gt;;
+}
+
+// Adicionais (só aparece se houver adicionais ativos cadastrados para esta categoria)
+if (catAddons.length > 0) {
+html += &lt;div class="field"&gt; &lt;label&gt;Adicionais Disponíveis&lt;/label&gt; ${catAddons.map(ad => &lt;label class="inline-check" style="margin-bottom:8px;"&gt; &lt;input type="checkbox" class="addon-check" data-price="${Number(ad.price) || 0}" data-name="{escapeHtml(ad.name)} (+ ${formatBRL(ad.price)})&lt;/span&gt; &lt;/label&gt;).join("")}
+</div>
+`;
+}
+
+html += &lt;div class="field"&gt; &lt;label&gt;Observações do Pedido&lt;/label&gt; &lt;textarea id="itemNotesInput" placeholder="Nome para colocar, data do evento, detalhes importantes..."&gt;&lt;/textarea&gt; &lt;/div&gt; &lt;div class="total-bar"&gt; &lt;span&gt;Total deste item&lt;/span&gt; &lt;strong id="modalItemTotal"&gt;R$ 0,00</strong>
+</div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;" type="button" onclick="addConfiguredItemToCart()">
+Adicionar à Sacola
+</button>
+`;
+
+document.getElementById("pmBody").innerHTML = html;
+if (prod.type === "lousa") {
+currentModalProduct._lousaFormat = "solo";
+}
+if (prod.type === "photos") {
+currentModalProduct._photoMode = "preset";
+}
+recalcModalTotal();
+document.getElementById("productOverlay").classList.add("open");
+}
+
+function closeProductModal() {
+document.getElementById("productOverlay").classList.remove("open");
+currentModalProduct = null;
+}
+
+function selectLousaFormat(fmt) {
+if (!currentModalProduct) return;
+currentModalProduct._lousaFormat = fmt;
+document.getElementById("lousaOptSolo").classList.toggle("selected", fmt === "solo");
+document.getElementById("lousaOptKit").classList.toggle("selected", fmt === "kit");
+recalcModalTotal();
+}
+
+function selectArtOption(val) {
+currentSelectedArtId = val === "custom" ? null : val;
+document.querySelectorAll("[id^='artChoice_']").forEach(el => el.classList.remove("selected"));
+const target = document.getElementById(val === "custom" ? "artChoice_custom" : artChoice_${val}`);
+if (target) target.classList.add("selected");
+recalcModalTotal();
+}
+
+function selectPhotoPreset(btnEl) {
+if (!currentModalProduct) return;
+currentModalProduct._photoMode = "preset";
+document.querySelectorAll("#photoPresetGrid .choice-card").forEach(c => c.classList.remove("selected"));
+btnEl.classList.add("selected");
+document.getElementById("photoCustomInputWrap").style.display = "none";
+recalcModalTotal();
+}
+
+function selectPhotoCustom() {
+if (!currentModalProduct) return;
+currentModalProduct._photoMode = "custom";
+document.querySelectorAll("#photoPresetGrid .choice-card").forEach(c => c.classList.remove("selected"));
+document.getElementById("photoCustomBtn").classList.add("selected");
+document.getElementById("photoCustomInputWrap").style.display = "block";
+recalcModalTotal();
+}
+
+function previewFiles(inputId, previewId) {
+const input = document.getElementById(inputId);
+const wrap = document.getElementById(previewId);
+if (!input || !wrap) return;
+wrap.innerHTML = "";
+Array.from(input.files || []).forEach(file => {
+const reader = new FileReader();
+reader.onload = e => {
+const img = document.createElement("img");
+img.src = e.target.result;
+wrap.appendChild(img);
+};
+reader.readAsDataURL(file);
+});
+}
+
+function calculateCurrentModalPrice() {
+const prod = currentModalProduct;
+if (!prod) return { total: 0, qty: 1, summaryLines: [] };
+
+const lines = [];
+let subtotal = 0;
+let qty = 1;
+
+if (prod.type === "lousa") {
+qty = Math.max(1, parseInt(document.getElementById("itemQtyInput")?.value || "1", 10));
+const isKit = prod._lousaFormat === "kit";
+const unit = isKit ? (Number(prod.kitPenPrice) || 0) : (Number(prod.soloPrice) || 0);
+subtotal = unit * qty;
+lines.push(Formato:${isKit ? "Kit Lousa + Caneta com Apagador" : "Só a Lousa Mágica Plastificada"}); lines.push(Quantidade: latex
+{qty}`); } else if (prod.type === "raquete") { qty = Math.max(1, parseInt(document.getElementById("itemQtyInput")?.value || "1", 10)); const artObj = currentSelectedArtId ? state.arts.find(a =&gt; a.id === currentSelectedArtId) : null; const unit = artObj && Number(artObj.price) &gt; 0 ? Number(artObj.price) : (Number(prod.unitPrice) || 0) + (!artObj ? (Number(prod.customExtraPerUnit) || 0) : 0); subtotal = unit * qty; lines.push(`Quantidade: 
+
+{qty} raquete(s) + latex
+{qty} bolinha(s) de plástico`); } else if (prod.type === "photos") { if (prod._photoMode === "custom") { qty = Math.max(1, parseInt(document.getElementById("photoCustomQty")?.value || "1", 10)); subtotal = qty * (Number(prod.unitPrice) || 2); } else { const selectedPreset = document.querySelector("#photoPresetGrid .choice-card.selected[data-qty]"); qty = selectedPreset ? parseInt(selectedPreset.getAttribute("data-qty"), 10) : 1; subtotal = selectedPreset ? Number(selectedPreset.getAttribute("data-price")) : (qty * (Number(prod.unitPrice) || 2)); } lines.push(`Quantidade de fotos: 
+
+{qty}); } else { qty = document.getElementById("itemQtyInput") ? Math.max(1, parseInt(document.getElementById("itemQtyInput").value || "1", 10)) : 1; const artObj = currentSelectedArtId ? state.arts.find(a =&gt; a.id === currentSelectedArtId) : null; const unit = artObj && Number(artObj.price) &gt; 0 ? Number(artObj.price) : (Number(prod.basePrice) || 0); subtotal = unit * qty; if (qty &gt; 1) lines.push(Quantidade: ${qty});
+}
+
+if (prod.allowReadyArt || prod.allowCustomArt) {
+if (currentSelectedArtId) {
+const artObj = state.arts.find(a => a.id === currentSelectedArtId);
+if (artObj) lines.push(Arte escolhida:${artObj.name}); } else { lines.push("Arte: Personalizada do meu jeito"); } const themeVal = (document.getElementById("customThemeInput")?.value || "").trim(); if (themeVal) lines.push(Tema/Detalhes: ${themeVal});
+}
+
+if (prod.type === "bible_custom") {
+const refFiles = document.getElementById("bibleRefFile")?.files?.length || 0;
+const curFiles = document.getElementById("bibleCurrentFile")?.files?.length || 0;
+lines.push(Foto referência anexada:${refFiles > 0 ? "Sim" : "Não"}); lines.push(Foto da Bíblia atual anexada: ${curFiles &gt; 0 ? "Sim" : "Não"});
+}
+
+if (prod.requiresPhotoUpload) {
+const photoCount = document.getElementById("customerPhotosInput")?.files?.length || 0;
+lines.push(Fotos selecionadas no aparelho:${photoCount}`);
+}
+
+document.querySelectorAll(".addon-check:checked").forEach(chk => {
+const adPrice = Number(chk.getAttribute("data-price")) || 0;
+const adName = chk.getAttribute("data-name") || "Adicional";
+subtotal += adPrice;
+lines.push(Adicional: ${adName} (+${formatBRL(adPrice)}));
+});
+
+const notes = (document.getElementById("itemNotesInput")?.value || "").trim();
+if (notes) lines.push(Obs.: ${notes}`);
+
+return { total: subtotal, qty, summaryLines: lines };
+}
+
+function recalcModalTotal() {
+const calc = calculateCurrentModalPrice();
+const el = document.getElementById("modalItemTotal");
+if (el) el.textContent = formatBRL(calc.total);
+}
+
+function addConfiguredItemToCart() {
+if (!currentModalProduct) return;
+const calc = calculateCurrentModalPrice();
+state.cart.push({
+id: "cart_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+productName: currentModalProduct.name,
+cartQty: 1,
+price: calc.total,
+details: calc.summaryLines.join("\n")
+});
+saveState();
+closeProductModal();
+showToast("Item adicionado à sacola!");
+}
+
+function openCart() {
+renderCartModal();
+document.getElementById("cartOverlay").classList.add("open");
+}
+
+function closeCartModal() {
+document.getElementById("cartOverlay").classList.remove("open");
+}
+
+function removeCartItem(itemId) {
+state.cart = state.cart.filter(i => i.id !== itemId);
+saveState();
+renderCartModal();
+}
+
+function renderCartModal() {
+const body = document.getElementById("cartBody");
+if (!state.cart.length) {
+body.innerHTML = <div class="empty-note"&gt;Sua sacola está vazia. Escolha um produto ou arte pronta para montar seu pedido.&lt;/div>;
+return;
+}
+
+const activeMethods = state.deliveryMethods.filter(m => m.active !== false);
+const itemsHtml = state.cart.map(item => &lt;div class="cart-item"&gt; &lt;div class="cart-item-top"&gt; &lt;div&gt; &lt;strong&gt;${escapeHtml(item.productName)}</strong>
+<div class="cart-item-details">{formatBRL(item.price)}</div>
+<button class="btn btn-danger btn-sm" style="margin-top:6px;" type="button" onclick="removeCartItem('${item.id}')"&gt;Remover&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;).join("");
+
+const subtotal = state.cart.reduce((s, i) => s + (Number(i.price) || 0), 0);
+
+body.innerHTML = ${itemsHtml}
+<div class="field" style="margin-top:14px;">
+<label>Seu Nome</label>
+<input type="text" id="clientNameInput" placeholder="Como podemos te chamar?" />
+</div>
+<div class="field">
+<label>Forma de Recebimento / Entrega</label>
+<select id="deliveryMethodSelect" onchange="recalcCartTotal()">
+latex
+{activeMethods.map(m =&gt; `<option value="
+
+{m.id}" data-fee="{escapeHtml(m.label)}latex
+{Number(m.fee) &gt; 0 ? ` (+
+
+{formatBRL(m.fee)}): ""}&lt;/option>).join("")}
+</select>
+<div class="hint" id="deliveryMethodHint">{formatBRL(subtotal)}</strong>
+</div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;" type="button" onclick="sendCartToWhatsApp()">
+Enviar Pedido pelo WhatsApp
+</button>
+`;
+recalcCartTotal();
+}
+
+function recalcCartTotal() {
+const subtotal = state.cart.reduce((s, i) => s + (Number(i.price) || 0), 0);
+const sel = document.getElementById("deliveryMethodSelect");
+const chosenId = sel ? sel.value : null;
+const methodObj = state.deliveryMethods.find(m => m.id === chosenId);
+const fee = methodObj ? (Number(methodObj.fee) || 0) : 0;
+const hintEl = document.getElementById("deliveryMethodHint");
+if (hintEl) hintEl.textContent = methodObj ? (methodObj.note || "") : "";
+const totalEl = document.getElementById("cartGrandTotal");
+if (totalEl) totalEl.textContent = formatBRL(subtotal + fee);
+}
+
+function sendCartToWhatsApp() {
+const name = (document.getElementById("clientNameInput")?.value || "").trim() || "Cliente";
+const chosenId = document.getElementById("deliveryMethodSelect")?.value;
+const methodObj = state.deliveryMethods.find(m => m.id === chosenId);
+const fee = methodObj ? (Number(methodObj.fee) || 0) : 0;
+const subtotal = state.cart.reduce((s, i) => s + (Number(i.price) || 0), 0);
+const total = subtotal + fee;
+
+let msg = Olá, *${state.storeName}*! Meu nome é *${name}* e gostaria de fazer este pedido:\n\n;
+state.cart.forEach((item, idx) => {
+msg += *${idx + 1}. ${item.productName}* — ${formatBRL(item.price)}\n; if (item.details) { item.details.split("\n").forEach(line =&gt; { msg += • ${line}\n;
+});
+}
+msg += \n;
+});
+msg += *Recebimento:* ${methodObj ? methodObj.label : "A combinar"}\n; if (methodObj && methodObj.note) msg +=_Obs. entrega: ${methodObj.note}_\n;
+msg += *Total Estimado:* ${formatBRL(total)}`;
+
+const cleanPhone = (state.whatsappNumber || "").replace(/\D/g, "");
+const url = cleanPhone
+? https://wa.me/${cleanPhone}?text={encodeURIComponent(msg)}`;
+window.open(url, "_blank", "noopener");
+}
+
+/* ================= MODO LOJISTA ================= */
+function openAdmin() {
+renderAdminPanels();
+document.getElementById("adminOverlay").classList.add("open");
+}
+
+function closeAdminModal() {
+document.getElementById("adminOverlay").classList.remove("open");
+}
+
+function switchAdminTab(tab) {
+const map = {
+products: "panelProducts",
+arts: "panelArts",
+addons: "panelAddons",
+categories: "panelCategories",
+logistics: "panelLogistics"
+};
+const btnMap = {
+products: "tabBtnProducts",
+arts: "tabBtnArts",
+addons: "tabBtnAddons",
+categories: "tabBtnCategories",
+logistics: "tabBtnLogistics"
+};
+Object.values(map).forEach(id => document.getElementById(id).classList.remove("active"));
+Object.values(btnMap).forEach(id => document.getElementById(id).classList.remove("btn-primary"));
+document.getElementById(map[tab]).classList.add("active");
+document.getElementById(btnMap[tab]).classList.add("btn-primary");
+}
+
+function renderAdminPanels() {
+renderAdminProducts();
+renderAdminArts();
+renderAdminAddons();
+renderAdminCategories();
+renderAdminLogistics();
+}
+
+function renderAdminProducts() {
+const el = document.getElementById("panelProducts");
+el.innerHTML = state.products.map(p => {
+let priceFields = "";
+if (p.type === "lousa") {
+priceFields = &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Só a Lousa (R$)</label>
+<input type="number" step="0.01" id="p_solo_${p.id}" value="${Number(p.soloPrice) || 0}" />
+</div>
+<div class="field">
+<label>Kit Lousa + Caneta (R$)&lt;/label&gt; &lt;input type="number" step="0.01" id="p_kit_${p.id}" value="${Number(p.kitPenPrice) || 0}" /&gt; &lt;/div&gt; &lt;/div&gt;;
+} else if (p.type === "raquete") {
+priceFields = &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Preço por Raquete (R$)</label>
+<input type="number" step="0.01" id="p_unit_${p.id}" value="${Number(p.unitPrice) || 0}" />
+</div>
+<div class="field">
+<label>Adicional Arte Personalizada / Un. (R$)&lt;/label&gt; &lt;input type="number" step="0.01" id="p_extra_${p.id}" value="${Number(p.customExtraPerUnit) || 0}" /&gt; &lt;/div&gt; &lt;/div&gt;;
+} else if (p.type === "photos") {
+const presetsText = (p.presets || []).map(pr => ${pr.qty}:${pr.price}).join(", ");
+priceFields = &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Preço Unitário Quantidade Livre (R$)</label>
+<input type="number" step="0.01" id="p_unit_${p.id}" value="${Number(p.unitPrice) || 0}" />
+</div>
+<div class="field">
+<label>Pacotes Prontos (ex: 4:8, 8:15, 12:21)</label>
+<input type="text" id="p_presets_${p.id}" value="${escapeHtml(presetsText)}" />
+</div>
+</div>
+; } else { priceFields =
+<div class="field">
+<label>Preço Base (R$)&lt;/label&gt; &lt;input type="number" step="0.01" id="p_base_${p.id}" value="${Number(p.basePrice) || 0}" /&gt; &lt;/div&gt;;
+}
+
+return &lt;div class="admin-box"&gt; &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Nome do Produto&lt;/label&gt; &lt;input type="text" id="p_name_${p.id}" value="${escapeHtml(p.name)}" /&gt; &lt;/div&gt; &lt;div class="field"&gt; &lt;label&gt;Etiqueta / Detalhe Curto&lt;/label&gt; &lt;input type="text" id="p_tag_${p.id}" value="${escapeHtml(p.tag || "")}" /&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class="field"&gt; &lt;label&gt;Descrição&lt;/label&gt; &lt;textarea id="p_desc_${p.id}">${escapeHtml(p.description || "")}&lt;/textarea&gt; &lt;/div&gt; ${priceFields}
+<button class="btn btn-primary btn-sm" type="button" onclick="saveProductEdits('${p.id}')"&gt;Salvar Alterações do Produto&lt;/button&gt; &lt;/div&gt;;
+}).join("");
+}
+
+function saveProductEdits(id) {
+const p = state.products.find(x => x.id === id);
+if (!p) return;
+p.name = document.getElementById(p_name_${id}).value.trim() || p.name; p.tag = document.getElementById(p_tag_${id}).value.trim();
+p.description = document.getElementById(p_desc_${id}`).value.trim();
+
+if (p.type === "lousa") {
+p.soloPrice = Number(document.getElementById(p_solo_${id}).value) || 0; p.kitPenPrice = Number(document.getElementById(p_kit_latex
+{id}`).value) || 0; } else if (p.type === "raquete") { p.unitPrice = Number(document.getElementById(`p_unit_
+
+{id}).value) || 0; p.customExtraPerUnit = Number(document.getElementById(p_extra_latex
+{id}`).value) || 0; } else if (p.type === "photos") { p.unitPrice = Number(document.getElementById(`p_unit_
+
+{id}).value) || 0; const rawPresets = document.getElementById(p_presets_latex
+{id}`).value || ""; const parsedPresets = rawPresets.split(",").map(part =&gt; { const [q, pr] = part.split(":").map(s =&gt; Number(s.trim())); return q &gt; 0 && !isNaN(pr) ? { qty: q, price: pr } : null; }).filter(Boolean); if (parsedPresets.length &gt; 0) p.presets = parsedPresets; } else { p.basePrice = Number(document.getElementById(`p_base_
+
+{id}`).value) || 0;
+}
+
+saveState();
+renderStore();
+showToast("Produto atualizado!");
+}
+
+function renderAdminArts() {
+const el = document.getElementById("panelArts");
+const catOpts = state.categories.map(c => <option value="${c.id}">${escapeHtml(c.name)}&lt;/option>).join("");
+
+const listHtml = state.arts.map(a => {
+const catName = state.categories.find(c => c.id === a.categoryId)?.name || a.categoryId;
+return &lt;div class="cart-item"&gt; &lt;div class="cart-item-top"&gt; &lt;div&gt; &lt;strong&gt;${escapeHtml(a.name)}</strong> <span class="art-meta">(${escapeHtml(catName)})&lt;/span&gt; &lt;div class="art-meta"&gt;Preço: ${a.price ? formatBRL(a.price) : "Padrão do produto"}</div>
+</div>
+<button class="btn btn-danger btn-sm" type="button" onclick="deleteArt('${a.id}')"&gt;Excluir&lt;/button&gt; &lt;/div&gt; &lt;/div&gt;;
+}).join("");
+
+el.innerHTML = &lt;div class="admin-box"&gt; &lt;h4&gt;Adicionar Nova Arte Pronta&lt;/h4&gt; &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Categoria&lt;/label&gt; &lt;select id="newArtCat"&gt;${catOpts}</select>
+</div>
+<div class="field">
+<label>Nome da Arte</label>
+<input type="text" id="newArtName" placeholder="Ex: Jardim encantado, Capa floral..." />
+</div>
+<div class="field">
+<label>Preço (R$)&lt;/label&gt; &lt;input type="number" step="0.01" id="newArtPrice" placeholder="0.00" /&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class="field"&gt; &lt;label&gt;Imagem da Arte (opcional)&lt;/label&gt; &lt;input type="file" id="newArtFile" accept="image/*" /&gt; &lt;/div&gt; &lt;button class="btn btn-primary btn-sm" type="button" onclick="addNewArt()"&gt;Adicionar Arte&lt;/button&gt; &lt;/div&gt; &lt;div&gt;${listHtml || <div class="empty-note"&gt;Nenhuma arte pronta cadastrada.&lt;/div>}</div>
+`;
+}
+
+function addNewArt() {
+const categoryId = document.getElementById("newArtCat").value;
+const name = document.getElementById("newArtName").value.trim();
+const price = Number(document.getElementById("newArtPrice").value) || 0;
+const file = document.getElementById("newArtFile").files[0];
+
+if (!name) {
+showToast("Digite o nome da arte.");
+return;
+}
+
+const finishAdd = (imgData) => {
+state.arts.push({
+id: "art_" + Date.now(),
+categoryId,
+name,
+price,
+imageData: imgData || ""
+});
+saveState();
+renderStore();
+renderAdminArts();
+showToast("Arte adicionada ao catálogo!");
+};
+
+if (file) {
+const reader = new FileReader();
+reader.onload = e => finishAdd(e.target.result);
+reader.readAsDataURL(file);
+} else {
+finishAdd("");
+}
+}
+
+function deleteArt(id) {
+state.arts = state.arts.filter(a => a.id !== id);
+saveState();
+renderStore();
+renderAdminArts();
+showToast("Arte removida.");
+}
+
+function renderAdminAddons() {
+const el = document.getElementById("panelAddons");
+const catOpts = state.categories.map(c => <option value="${c.id}">${escapeHtml(c.name)}&lt;/option>).join("");
+
+const listHtml = state.addons.map(ad => {
+const catName = state.categories.find(c => c.id === ad.categoryId)?.name || ad.categoryId;
+return &lt;div class="cart-item"&gt; &lt;div class="cart-item-top"&gt; &lt;div&gt; &lt;strong&gt;${escapeHtml(ad.name)}</strong> (+ {escapeHtml(catName)}</div>
+</div>
+<button class="btn btn-danger btn-sm" type="button" onclick="deleteAddon('${ad.id}')"&gt;Remover&lt;/button&gt; &lt;/div&gt; &lt;/div&gt;;
+}).join("");
+
+el.innerHTML = &lt;div class="admin-box"&gt; &lt;h4&gt;Adicionar Novo Adicional&lt;/h4&gt; &lt;p class="card-desc" style="margin-bottom:10px;"&gt; Por padrão não há adicionais ativos para não mostrar o que você ainda não tem. Quando tiver caixinhas, fitas ou outros itens, cadastre aqui. &lt;/p&gt; &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Categoria&lt;/label&gt; &lt;select id="newAddonCat"&gt;${catOpts}</select>
+</div>
+<div class="field">
+<label>Nome do Adicional</label>
+<input type="text" id="newAddonName" placeholder="Ex: Embalagem especial" />
+</div>
+<div class="field">
+<label>Valor Adicional (R{listHtml || <div class="empty-note"&gt;Nenhum adicional cadastrado no momento.&lt;/div>}</div>
+`;
+}
+
+function addNewAddon() {
+const categoryId = document.getElementById("newAddonCat").value;
+const name = document.getElementById("newAddonName").value.trim();
+const price = Number(document.getElementById("newAddonPrice").value) || 0;
+if (!name) {
+showToast("Digite o nome do adicional.");
+return;
+}
+state.addons.push({
+id: "addon_" + Date.now(),
+categoryId,
+name,
+price,
+active: true
+});
+saveState();
+renderAdminAddons();
+showToast("Adicional cadastrado!");
+}
+
+function deleteAddon(id) {
+state.addons = state.addons.filter(a => a.id !== id);
+saveState();
+renderAdminAddons();
+showToast("Adicional removido.");
+}
+
+function renderAdminCategories() {
+const el = document.getElementById("panelCategories");
+const listHtml = state.categories.map(c => &lt;div class="cart-item"&gt; &lt;div class="cart-item-top"&gt; &lt;div&gt; &lt;strong&gt;${escapeHtml(c.name)}</strong>
+<div class="art-meta">${escapeHtml(c.description || "")}&lt;/div&gt; &lt;/div&gt; &lt;button class="btn btn-danger btn-sm" type="button" onclick="deleteCategory('${c.id}')">Excluir</button>
+</div>
+</div>
+`).join("");
+
+el.innerHTML = &lt;div class="admin-box"&gt; &lt;h4&gt;Nova Categoria&lt;/h4&gt; &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Nome da Categoria&lt;/label&gt; &lt;input type="text" id="newCatName" placeholder="Ex: Canecas Personalizadas" /&gt; &lt;/div&gt; &lt;div class="field"&gt; &lt;label&gt;Descrição Curta&lt;/label&gt; &lt;input type="text" id="newCatDesc" placeholder="Detalhes da categoria" /&gt; &lt;/div&gt; &lt;/div&gt; &lt;button class="btn btn-primary btn-sm" type="button" onclick="addNewCategory()"&gt;Criar Categoria&lt;/button&gt; &lt;/div&gt; &lt;div&gt;${listHtml}</div>
+`;
+}
+
+function addNewCategory() {
+const name = document.getElementById("newCatName").value.trim();
+const description = document.getElementById("newCatDesc").value.trim();
+if (!name) {
+showToast("Digite o nome da categoria.");
+return;
+}
+const id = "cat_" + Date.now();
+state.categories.push({ id, name, description });
+state.products.push({
+id: "prod_" + Date.now(),
+categoryId: id,
+type: "standard",
+tag: name,
+name: name,
+description: description || "Item personalizado sob encomenda.",
+basePrice: 20.00,
+allowCustomArt: true,
+allowReadyArt: true,
+allowQuantity: true
+});
+saveState();
+renderStore();
+renderAdminCategories();
+renderAdminProducts();
+showToast("Categoria criada!");
+}
+
+function deleteCategory(catId) {
+if (state.categories.length <= 1) {
+showToast("Mantenha pelo menos uma categoria.");
+return;
+}
+state.categories = state.categories.filter(c => c.id !== catId);
+state.products = state.products.filter(p => p.categoryId !== catId);
+state.arts = state.arts.filter(a => a.categoryId !== catId);
+if (state.activeCategory === catId) state.activeCategory = "all";
+saveState();
+renderStore();
+renderAdminCategories();
+showToast("Categoria removida.");
+}
+
+function renderAdminLogistics() {
+const el = document.getElementById("panelLogistics");
+const methodsHtml = state.deliveryMethods.map(m => &lt;div class="cart-item"&gt; &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Nome da Opção&lt;/label&gt; &lt;input type="text" id="dm_label_${m.id}" value="${escapeHtml(m.label)}" /&gt; &lt;/div&gt; &lt;div class="field"&gt; &lt;label&gt;Taxa Fixa (R$)</label>
+<input type="number" step="0.01" id="dm_fee_${m.id}" value="${Number(m.fee) || 0}" />
+</div>
+</div>
+<div class="field">
+<label>Observação para o Cliente</label>
+<input type="text" id="dm_note_${m.id}" value="${escapeHtml(m.note || "")}" />
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<label class="inline-check">
+<input type="checkbox" id="dm_active_${m.id}" ${m.active !== false ? "checked" : ""} />
+<span>Ativo na sacola</span>
+</label>
+<div style="display:flex;gap:8px;">
+<button class="btn btn-sm btn-soft" type="button" onclick="saveDeliveryMethod('${m.id}')"&gt;Salvar Opção&lt;/button&gt; &lt;button class="btn btn-sm btn-danger" type="button" onclick="deleteDeliveryMethod('${m.id}')">Excluir</button>
+</div>
+</div>
+</div>
+`).join("");
+
+el.innerHTML = &lt;div class="admin-box"&gt; &lt;h4&gt;Dados do Ateliê &amp; WhatsApp&lt;/h4&gt; &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Nome da Loja&lt;/label&gt; &lt;input type="text" id="cfgStoreName" value="${escapeHtml(state.storeName)}" />
+</div>
+<div class="field">
+<label>Número do WhatsApp (com DDI e DDD)</label>
+<input type="text" id="cfgWhatsapp" value="$`{escapeHtml(state.whatsappNumber)}" placeholder="5511999999999" />
+</div>
+</div>
+<button class="btn btn-primary btn-sm" type="button" onclick="saveStoreConfig()">Salvar Dados da Loja</button>
+</div>
+
+<div class="admin-box">
+<h4>Formas de Entrega / Recebimento</h4>
+<p class="card-desc" style="margin-bottom:10px;">
+Retirada no Ateliê e Uber Entrega ficam ativas por padrão; Envio pelos Correios fica desativado até você marcar como ativo.
+</p>
+${methodsHtml} &lt;hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" /&gt; &lt;h5&gt;Adicionar Nova Forma de Entrega&lt;/h5&gt; &lt;div class="row-2"&gt; &lt;div class="field"&gt; &lt;label&gt;Nome&lt;/label&gt; &lt;input type="text" id="newDmLabel" placeholder="Ex: Combinar ponto de encontro" /&gt; &lt;/div&gt; &lt;div class="field"&gt; &lt;label&gt;Taxa Fixa (R$)</label>
+<input type="number" step="0.01" id="newDmFee" value="0.00" />
+</div>
+</div>
+<div class="field">
+<label>Observação</label>
+<input type="text" id="newDmNote" placeholder="Instruções exibidas ao cliente" />
+</div>
+<button class="btn btn-soft btn-sm" type="button" onclick="addDeliveryMethod()">Adicionar Forma de Entrega</button>
+</div>
+
+<div class="admin-box">
+<h4>Backup & Restauração</h4>
+<div style="display:flex;flex-wrap:wrap;gap:10px;">
+<button class="btn btn-sm" type="button" onclick="exportBackup()">Exportar Backup (JSON)</button>
+<button class="btn btn-sm" type="button" onclick="document.getElementById('importBackupFile').click()">Restaurar Backup</button>
+<input type="file" id="importBackupFile" accept="application/json" style="display:none;" onchange="importBackup(this)" />
+</div>
+</div>
+`;
+}
+
+function saveStoreConfig() {
+state.storeName = document.getElementById("cfgStoreName").value.trim() || "Arte e Afeto";
+state.whatsappNumber = document.getElementById("cfgWhatsapp").value.trim();
+saveState();
+renderStore();
+showToast("Configurações da loja salvas!");
+}
+
+function saveDeliveryMethod(id) {
+const m = state.deliveryMethods.find(x => x.id === id);
+if (!m) return;
+m.label = document.getElementById(dm_label_${id}).value.trim() || m.label; m.fee = Number(document.getElementById(dm_fee_latex
+{id}`).value) || 0; m.note = document.getElementById(`dm_note_
+
+{id}).value.trim(); m.active = document.getElementById(dm_active_${id}`).checked;
+saveState();
+renderAdminLogistics();
+showToast("Forma de entrega atualizada!");
+}
+
+function addDeliveryMethod() {
+const label = document.getElementById("newDmLabel").value.trim();
+const fee = Number(document.getElementById("newDmFee").value) || 0;
+const note = document.getElementById("newDmNote").value.trim();
+if (!label) {
+showToast("Digite o nome da forma de entrega.");
+return;
+}
+state.deliveryMethods.push({
+id: "dm_" + Date.now(),
+label,
+fee,
+note,
+active: true
+});
+saveState();
+renderAdminLogistics();
+showToast("Forma de entrega adicionada!");
+}
+
+function deleteDeliveryMethod(id) {
+state.deliveryMethods = state.deliveryMethods.filter(m => m.id !== id);
+saveState();
+renderAdminLogistics();
+showToast("Forma de entrega removida.");
+}
+
+function exportBackup() {
+const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = "arte-e-afeto-backup.json";
+a.click();
+URL.revokeObjectURL(url);
+showToast("Backup exportado!");
+}
+
+function importBackup(input) {
+const file = input.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = e => {
+try {
+const parsed = JSON.parse(e.target.result);
+state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+saveState();
+renderStore();
+renderAdminPanels();
+showToast("Backup restaurado com sucesso!");
+} catch (err) {
+showToast("Arquivo de backup inválido.");
+}
+};
+reader.readAsText(file);
+}
+
+function escapeHtml(str) {
+return String(str || "")
+.replace(/&/g, "&")
+.replace(/</g, "<")
+.replace(/>/g, ">")
+.replace(/"/g, """);
+}
+
+renderStore();
+</script>
+</body>
+</html>
